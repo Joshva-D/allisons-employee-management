@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Department;
+use Illuminate\Database\Seeder;
 
 class DepartmentSeeder extends Seeder
 {
@@ -14,18 +13,25 @@ class DepartmentSeeder extends Seeder
     public function run(): void
     {
         $departments = [
-            'Development',
-            'Human Resources',
-            'Support',
-            'Testing',
-            'Marketing',
-            'Sales',
+            'Development' => 'Software engineering and application development.',
+            'Human Resources' => 'Recruitment, employee relations, and HR operations.',
+            'Support' => 'Technical assistance and customer issue resolution.',
+            'Testing' => 'Quality assurance, manual testing, and automation.',
+            'Marketing' => 'Brand strategy, digital campaigns, and outreach.',
+            'Sales' => 'Client acquisition, proposals, and revenue growth.',
+            'Finance' => 'Accounting, payroll, budgeting, and compliance.',
+            'Operations' => 'Daily business operations and resource planning.',
+            'UI/UX Design' => 'Product interface design and user experience research.',
+            'DevOps' => 'Cloud infrastructure, CI/CD pipelines, and deployments.',
+            'Customer Success' => 'Client onboarding, retention, and account management.',
+            'Administration' => 'Office management and administrative coordination.',
         ];
 
-        foreach ($departments as $department) {
-            Department::firstOrCreate([
-                'name' => $department,
-            ]);
+        foreach ($departments as $name => $description) {
+            Department::updateOrCreate(
+                ['name' => $name],
+                ['description' => $description]
+            );
         }
     }
 }
