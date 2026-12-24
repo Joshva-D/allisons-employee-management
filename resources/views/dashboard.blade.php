@@ -1,17 +1,36 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        Dashboard
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Employees</div>
+            <div class="stat-value">{{ $employeeCount }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Total Departments</div>
+            <div class="stat-value">{{ $departmentCount }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Welcome, {{ Auth::user()->name }}</h2>
+        </div>
+
+        <p style="margin-top: 0; color: #4b5563;">
+            Use the sidebar menu to manage employees and departments.
+        </p>
+
+        <div class="form-actions">
+            <a href="{{ route('employees.index') }}" class="btn btn-primary">
+                Manage Employees
+            </a>
+            <a href="{{ route('departments.index') }}" class="btn btn-secondary">
+                Manage Departments
+            </a>
         </div>
     </div>
 </x-app-layout>

@@ -5,32 +5,94 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Employee Management') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    <body>
+        <div id="app-wrapper">
+            <!-- Sidebar -->
+            <aside id="sidebar">
+                <div id="sidebar-brand">
+                    <a href="{{ route('dashboard') }}">
+                        {{ config('app.name', 'EMS Admin') }}
+                    </a>
+                    <span>Admin Panel</span>
+                </div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+                <nav id="sidebar-nav">
+                    <div class="sidebar-section-label">Menu</div>
+
+                    <a href="{{ route('dashboard') }}"
+                       class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ route('employees.index') }}"
+                       class="nav-link {{ request()->routeIs('employees.*') ? 'active' : '' }}">
+                        Employees
+                    </a>
+
+                    <a href="{{ route('departments.index') }}"
+                       class="nav-link {{ request()->routeIs('departments.*') ? 'active' : '' }}">
+                        Departments
+                    </a>
+                </nav>
+
+                <div id="sidebar-footer">
+                    <div id="sidebar-user">
+                        <div id="sidebar-user-name">{{ Auth::user()->name }}</div>
+                        <div id="sidebar-user-email">{{ Auth::user()->email }}</div>
+                    </div>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-logout">
+                            Log Out
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div id="main-container">
+                <header id="topbar">
+                    <div id="topbar-left">
+                        <button type="button" id="menu-toggle-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                            Menu
+                        </button>
+                        <h1 id="page-title">
+                            @isset($header)
+                                {{ $header }}
+                            @else
+                                Admin Panel
+                            @endisset
+                        </h1>
+                    </div>
+
+                    <div id="topbar-actions">
+                        <a href="{{ route('profile.edit') }}" class="btn btn-secondary btn-sm">
+                            Profile
+                        </a>
                     </div>
                 </header>
-            @endisset
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                <main id="page-content">
+                    @if (session('success'))
+                        <div class="alert alert-success">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="alert alert-error">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
     </body>
 </html>

@@ -1,71 +1,65 @@
 <x-app-layout>
-
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">
-            Department Management
-        </h2>
+        Department Management
     </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Department List</h2>
 
-            <div class="bg-white p-6 shadow-sm rounded-lg">
-
-                <div class="flex justify-between items-center mb-5">
-
-                    <h3 class="text-lg font-semibold">
-                        Department List
-                    </h3>
-
-                    <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                        Add Department
-                    </button>
-
-                </div>
-
-                <table class="w-full border-collapse border border-gray-300">
-
-                    <thead class="bg-gray-100">
-                        <tr>
-                            <th class="border p-3 text-left">ID</th>
-                            <th class="border p-3 text-left">Department Name</th>
-                            <th class="border p-3 text-left">Description</th>
-                            <th class="border p-3 text-left">Created At</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @foreach($departments as $department)
-                        <tr class="hover:bg-gray-50">
-
-                            <td class="border p-3">
-                                {{ $department->id }}
-                            </td>
-
-                            <td class="border p-3">
-                                {{ $department->name }}
-                            </td>
-
-                            <td class="border p-3">
-                                {{ $department->description ?? 'N/A' }}
-                            </td>
-
-                            <td class="border p-3">
-                                {{ $department->created_at->format('d-m-Y') }}
-                            </td>
-
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
-                <div class="mt-5">
-                    {{ $departments->links() }}
-                </div>
-
-            </div>
-
+            <a href="{{ route('departments.create') }}" class="btn btn-primary">
+                + Add Department
+            </a>
         </div>
-    </div>
 
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Description</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($departments as $department)
+                        <tr>
+                            <td>{{ $department->id }}</td>
+                            <td>{{ $department->name }}</td>
+                            <td>{{ $department->description ?? 'N/A' }}</td>
+                            <td>{{ $department->created_at?->format('d-m-Y') }}</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="{{ route('departments.edit', $department) }}" class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <form action="{{ route('departments.destroy', $department) }}"
+                                          method="POST"
+                                          class="inline-form"
+                                          onsubmit="return confirm('Are you sure you want to delete this department?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                No departments found.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        {{ $departments->links() }}
+    </div>
 </x-app-layout>
